@@ -55,6 +55,10 @@ $(TEMPLATE_FILE_MK): $(LIBDIR)/setup.mk
 setup-files: $(TEMPLATE_FILES) $(README_FILES) .github/CODEOWNERS
 	git add $(drafts_source)
 	git add $^
+# Copy only if missing: package-lock.json depends on package.json, so a
+# TEMPLATE_FILES rule would overwrite a repository's own package.json.
+	[ -e package.json ] || cp $(LIBDIR)/template/package.json package.json
+	git add package.json
 
 ifeq (true,$(USE_XSLT))
 setup-default-branch: setup-makefile-xslt

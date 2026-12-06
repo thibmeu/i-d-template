@@ -110,7 +110,8 @@ you need to have NodeJS and npm installed.
 If `npm` is installed and your project has a `package.json`, then running `make`
 will automatically call npm to install the dependencies.
 
-You can create the `package.json` by running `npm`, for example:
+New repositories get a `package.json` that installs aasvg 0.4.3.
+For an existing repository, you can create one by running `npm`, for example:
 
 ```sh
 npm i --save aasvg@0.4.3
